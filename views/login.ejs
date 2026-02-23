@@ -5,6 +5,11 @@
         <img src="/secure-icon.png" alt="icon" width="20%" />
       </h1>
       <h2>Login</h2>
+      <% if (typeof messages !== 'undefined' && messages.length > 0) { %>
+        <div class="alert alert-danger" role="alert">
+          <%= messages[0] %>
+        </div>
+      <% } %>
       <form action="/auth/login" method="POST">
         <div class="form-group">
           <label for="email">Email</label>
@@ -28,6 +33,8 @@
         </div>
         <button type="submit" class="btn btn-primary btn-block">Login</button>
       </form>
+      <div class="text-center my-3">— or —</div>
+      <a href="/auth/github" class="btn btn-dark btn-block">Login with GitHub</a>
       <p class="mt-4">New User? <a href="/auth/register">Register</a></p>
       <p>Forgot Password? <a href="/auth/forgot">Reset</a></p>
     </div>

@@ -1,3 +1,5 @@
+import 'dotenv/config';
+import './interfaces';
 import express from "express";
 import expressLayouts from "express-ejs-layouts";
 import session from "express-session";
@@ -32,7 +34,7 @@ app.use(expressLayouts);
 app.use(express.urlencoded({ extended: true }));
 passportMiddleware(app);
 
-app.use((req, res, next) => {
+app.use((req, _res, next) => {
   console.log(`User details are: `);
   console.log(req.user);
 
@@ -40,7 +42,7 @@ app.use((req, res, next) => {
   console.log(req.session);
 
   console.log(`Session details are: `);
-  console.log((req.session as any).passport);
+  console.log(req.session.passport);
   next();
 });
 

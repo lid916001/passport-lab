@@ -1,23 +1,32 @@
-import {userModel} from "../models/userModel";
+import { userModel, User } from "../models/userModel";
 
-const getUserByEmailIdAndPassword = (email: string, password: string) => {
-  let user = userModel.findOne(email);
-  if (user) {
-    if (isUserValid(user, password)) {
+const getUserByEmailIdAndPassword = (email: string, password: string): User | null => {
+  try {
+    const user = userModel.findOne(email);
+    if (user) {
+      if (isUserValid(user, password)) {
+        return user;
+      }
+    }
+  } catch {
+    // user not found
+  }
+  return null;
+};
+
+const getUserById = (id: number): User | null => {
+  try {
+    const user = userModel.findById(id);
+    if (user) {
       return user;
     }
-  }
-  return null;
-};
-const getUserById = (id:any) => {
-  let user = userModel.findById(id);
-  if (user) {
-    return user;
+  } catch {
+    // user not found
   }
   return null;
 };
 
-function isUserValid(user: any, password: string) {
+function isUserValid(user: User, password: string): boolean {
   return user.password === password;
 }
 

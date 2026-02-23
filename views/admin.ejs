@@ -1,0 +1,28 @@
+<h1 class="mt-4">Admin Dashboard</h1>
+<p>Active sessions: <%= sessionList.length %></p>
+
+<table class="table mt-3">
+  <thead>
+    <tr>
+      <th>Session ID</th>
+      <th>User ID</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% sessionList.forEach(session => { %>
+    <tr>
+      <td><code><%= session.sid %></code></td>
+      <td><%= session.userId %></td>
+      <td>
+        <form action="/admin/revoke" method="POST" style="display:inline;">
+          <input type="hidden" name="sid" value="<%= session.sid %>">
+          <button type="submit" class="btn btn-danger btn-sm">Revoke</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<a href="/dashboard" class="btn btn-secondary mt-2">Back to Dashboard</a>
